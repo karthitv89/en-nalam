@@ -6,6 +6,7 @@ import { useT, useLang } from '../lib/i18n'
 import { searchFoods, nutrition, byCategory, CATEGORIES, lookupBarcode, type Food } from '../lib/foods'
 import { Icon } from '../components/Icon'
 import Scanner from '../components/Scanner'
+import PhotoSheet, { type PhotoLog } from '../components/PhotoSheet'
 
 type Tab = 'recent' | 'browse' | 'mine'
 type CustomRow = { id: string; name: string; serving_label: string; serving_g: number | null; kcal: number; protein: number; carbs: number; fat: number; fibre: number }
@@ -28,7 +29,7 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
   const [recent, setRecent] = useState<Food[]>([])
   const [mine, setMine] = useState<Food[]>([])
   const [pick, setPick] = useState<Food | null>(null)
-  const [sheet, setSheet] = useState<'quick' | 'custom' | 'scan' | null>(null)
+  const [sheet, setSheet] = useState<'quick' | 'custom' | 'scan' | 'photo' | null>(null)
   const [msg, setMsg] = useState('')
 
   useEffect(() => {
@@ -68,6 +69,15 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
     nav('/')
   }
 
+  async function addPhoto(items: PhotoLog[]) {
+    const { error } = await supabase.from('nalam_food_logs').insert(items.map((x) => ({
+      log_date: date, meal, food_name: x.name, food_ref: x.ref, qty: +x.qty.toFixed(2), unit_label: x.unit,
+      grams: Math.round(x.grams) || null, kcal: Math.round(x.kcal), protein: +x.p.toFixed(1), carbs: +x.c.toFixed(1), fat: +x.f.toFixed(1), fibre: +x.fib.toFixed(1),
+    })))
+    if (error) { setMsg(error.message); setSheet(null); return }
+    nav('/')
+  }
+
   async function onBarcode(code: string) {
     setSheet(null)
     setMsg(lang === 'ta' ? 'தேடுகிறது…' : 'Looking up product…')
@@ -96,7 +106,7 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
 
       <div className="tools">
         <button className="tool" onClick={() => setSheet('scan')}><Icon name="barcode" /><span>{t('Scan barcode')}</span></button>
-        <button className="tool soon" onClick={() => setMsg(lang === 'ta' ? 'புகைப்படம் மூலம் கலோரி – அடுத்த பதிப்பில்!' : 'Photo calories arrive in the next update!')}><Icon name="camera" /><span>{t('Photo')}</span></button>
+        <button className="tool photo" onClick={() => setSheet('photo')}><Icon name="camera" /><span>{t('Photo')}</span></button>
         <button className="tool" onClick={() => setSheet('quick')}><Icon name="bolt" /><span>{t('Quick add')}</span></button>
         <button className="tool" onClick={() => setSheet('custom')}><Icon name="plus" /><span>{t('Create food')}</span></button>
       </div>
@@ -129,6 +139,7 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
       {pick && <FoodSheet f={pick} onClose={() => setPick(null)} onAdd={add} />}
       {sheet === 'quick' && <QuickAdd onClose={() => setSheet(null)} onAdd={(f) => add(f, 0, 1)} />}
       {sheet === 'custom' && <CustomFood onClose={() => setSheet(null)} onSaved={(f) => { setMine([f, ...mine]); setSheet(null); setPick(f) }} />}
+      {sheet === 'photo' && <PhotoSheet onClose={() => setSheet(null)} onAdd={addPhoto} />}
       {sheet === 'scan' && <Scanner onCode={onBarcode} onClose={() => setSheet(null)} />}
     </div>
   )

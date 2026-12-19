@@ -13,9 +13,17 @@ A calorie and fitness tracker made for Indian home food, from idli and sambar to
 - Weight tracking and 7/30-day calorie charts, plus a logging streak
 - Installs on Android and iPhone as an app (PWA), works offline for browsing
 
+- Photo calories: snap the plate and Google Gemini names each dish with a portion and calorie estimate. You can adjust it or swap in the Nalam list value. Capped at 25 photos per person per day.
+
 ## Coming next
-- Photo calorie estimates (Google Gemini)
 - Friends and groups: invite links, challenges, leaderboards
+
+## Setting up photo calories
+1. Create a free API key at Google AI Studio (aistudio.google.com → Get API key).
+2. In Supabase, open Edge Functions → Secrets (Project Settings → Edge Functions) and add `GEMINI_API_KEY` with that key.
+3. Optional: add `GEMINI_MODEL` to choose a model. The default is `gemini-flash-latest`, with `gemini-2.5-flash` as a fallback.
+
+The function code is in `supabase/functions/nalam-photo/`.
 
 ## Tech
 React + Vite + TypeScript PWA, Supabase (auth + Postgres with row-level security), hosted on GitHub Pages.
