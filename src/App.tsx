@@ -18,7 +18,7 @@ export type Ctx = { profile: Profile; reload: () => Promise<void>; session: Sess
 function Nav() {
   const t = useT()
   const items: [string, string, string][] = [
-    ['/', 'book', 'Diary'], ['/progress', 'chart', 'Progress'], ['/friends', 'people', 'Friends'], ['/me', 'leaf', 'Me'],
+    ['/', 'leaf', 'Today'], ['/progress', 'chart', 'Journey'], ['/friends', 'people', 'Circle'], ['/me', 'heart', 'Me'],
   ]
   return (
     <nav className="tabbar">
@@ -67,7 +67,7 @@ export default function App() {
   if (session && loadErr) {
     return (
       <div className="splash"><div className="center">
-        <div className="logo-big">நலம்</div>
+        <div className="logo-big">Nalam</div>
         <p className="note">Could not load your profile: {loadErr}</p>
         <button className="btn primary" onClick={() => reload()}>Retry</button>{' '}
         <button className="btn ghost" onClick={() => supabase.auth.signOut()}>Sign out</button>
@@ -75,7 +75,7 @@ export default function App() {
     )
   }
   if (session === undefined || (session && profile === undefined)) {
-    return <div className="splash"><div className="logo-big">நலம்</div></div>
+    return <div className="splash"><div className="logo-big">Nalam</div></div>
   }
   if (!session || !profile) return <LangCtx.Provider value={lang}><Auth /></LangCtx.Provider>
 

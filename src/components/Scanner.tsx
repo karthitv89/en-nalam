@@ -37,7 +37,7 @@ export default function Scanner({ onCode, onClose }: { onCode: (c: string) => vo
   return (
     <div className="sheet-bg" onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <h3>{t('Scan barcode')}</h3>
+        <h3>{t('Packet scan')}</h3>
         {supported ? <video ref={video} className="scan-video" playsInline muted /> :
           <p className="muted small">{lang === 'ta' ? 'இந்த உலாவியில் கேமரா ஸ்கேன் இல்லை. எண்ணைத் தட்டச்சு செய்யவும்.' : "This browser can't scan with the camera (iPhone Safari). Type the number under the barcode instead."}</p>}
         <div className="row gap">

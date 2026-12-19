@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { plan } from '../lib/calc'
 import { useT, useLang } from '../lib/i18n'
 import { Icon } from '../components/Icon'
+import Reminders from '../components/Reminders'
 
 export default function Me({ ctx }: { ctx: Ctx }) {
   const t = useT()
@@ -52,6 +53,8 @@ export default function Me({ ctx }: { ctx: Ctx }) {
         </div>
         <button className="link" onClick={redo}>{lang === 'ta' ? 'உடல் விவரங்களை மாற்று' : 'Update body details & pace'}</button>
       </section>
+
+      <Reminders />
 
       <section className="card">
         <h3>{t('Language')}</h3>

@@ -42,7 +42,7 @@ export default function Progress({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="page">
-      <header className="top slim"><h2>{t('Progress')}</h2></header>
+      <header className="top slim"><h2>{t('Journey')}</h2></header>
 
       <section className="card">
         <div className="weight-head">

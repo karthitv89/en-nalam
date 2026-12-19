@@ -6,6 +6,7 @@ import { useT, useLang } from '../lib/i18n'
 import { searchFoods, nutrition, byCategory, CATEGORIES, lookupBarcode, type Food } from '../lib/foods'
 import { Icon } from '../components/Icon'
 import Scanner from '../components/Scanner'
+import { mealOf } from '../lib/meals'
 import PhotoSheet, { type PhotoLog } from '../components/PhotoSheet'
 
 type Tab = 'recent' | 'browse' | 'mine'
@@ -57,7 +58,7 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
   }, [])
 
   const results = useMemo(() => (q.trim().length >= 2 ? searchFoods(q, mine) : []), [q, mine])
-  const mealName = t(meal.charAt(0).toUpperCase() + meal.slice(1))
+  const mealName = lang === 'ta' ? mealOf(meal).ta : mealOf(meal).en
 
   async function add(f: Food, unitIdx: number, qty: number) {
     const n = nutrition(f, unitIdx, qty)
@@ -84,7 +85,7 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
     try {
       const f = await lookupBarcode(code)
       if (f) { setMsg(''); setPick(f) }
-      else setMsg(lang === 'ta' ? 'இந்தப் பொருள் கிடைக்கவில்லை. "புதிய உணவு" மூலம் சேர்க்கவும்.' : 'Product not found. Add it with "Create food" using the label.')
+      else setMsg(lang === 'ta' ? 'இந்தப் பொருள் கிடைக்கவில்லை. "புதிய உணவு" மூலம் சேர்க்கவும்.' : 'Product not found. Add it with "My recipe" using the label.')
     } catch { setMsg('Network error') }
   }
 
@@ -105,16 +106,16 @@ export default function AddFood({ ctx }: { ctx: Ctx }) {
       </div>
 
       <div className="tools">
-        <button className="tool" onClick={() => setSheet('scan')}><Icon name="barcode" /><span>{t('Scan barcode')}</span></button>
+        <button className="tool" onClick={() => setSheet('scan')}><Icon name="barcode" /><span>{t('Packet scan')}</span></button>
         <button className="tool photo" onClick={() => setSheet('photo')}><Icon name="camera" /><span>{t('Photo')}</span></button>
-        <button className="tool" onClick={() => setSheet('quick')}><Icon name="bolt" /><span>{t('Quick add')}</span></button>
-        <button className="tool" onClick={() => setSheet('custom')}><Icon name="plus" /><span>{t('Create food')}</span></button>
+        <button className="tool" onClick={() => setSheet('quick')}><Icon name="bolt" /><span>{t('Just the number')}</span></button>
+        <button className="tool" onClick={() => setSheet('custom')}><Icon name="plus" /><span>{t('My recipe')}</span></button>
       </div>
       {msg && <p className="note">{msg}</p>}
 
       {q.trim().length >= 2 ? (
         <div className="list">
-          {results.length ? list(results) : <p className="muted center">{lang === 'ta' ? 'எதுவும் கிடைக்கவில்லை – "புதிய உணவு" முயற்சிக்கவும்' : 'Nothing found – try "Create food"'}</p>}
+          {results.length ? list(results) : <p className="muted center">{lang === 'ta' ? 'எதுவும் கிடைக்கவில்லை – "புதிய உணவு" முயற்சிக்கவும்' : 'Nothing found – try "My recipe"'}</p>}
         </div>
       ) : (
         <>
@@ -204,7 +205,7 @@ function QuickAdd({ onClose, onAdd }: { onClose: () => void; onAdd: (f: Food) =>
   return (
     <div className="sheet-bg" onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <h3>{t('Quick add')}</h3>
+        <h3>{t('Just the number')}</h3>
         <label>{t('Name')}<input value={v.name} onChange={s('name')} placeholder="Hotel lunch" /></label>
         <label>{t('Calories')}<input type="number" inputMode="numeric" value={v.kcal} onChange={s('kcal')} /></label>
         <div className="row gap">
@@ -238,7 +239,7 @@ function CustomFood({ onClose, onSaved }: { onClose: () => void; onSaved: (f: Fo
   return (
     <div className="sheet-bg" onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <h3>{t('Create food')}</h3>
+        <h3>{t('My recipe')}</h3>
         <p className="muted small">{lang === 'ta' ? 'பாக்கெட் லேபிள் அல்லது உங்கள் சமையல் குறிப்பிலிருந்து.' : 'From a packet label or your own recipe (e.g. "Amma\'s fish kuzhambu").'}</p>
         <label>{t('Name')}<input value={v.name} onChange={s('name')} /></label>
         <div className="row gap">

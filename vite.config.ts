@@ -10,7 +10,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Nalam · நலம்',
+        name: 'Nalam – food & fitness',
         short_name: 'Nalam',
         description: 'Calorie & fitness tracker made for Indian food',
         theme_color: '#2f7a52',

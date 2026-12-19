@@ -1,12 +1,15 @@
-# Nalam · நலம்
+# Nalam
 
-A calorie and fitness tracker made for Indian home food, from idli and sambar to biryani, pasta, noodles and nuts. English and Tamil.
+A calorie and fitness tracker made for Indian home food, from idli and sambar to biryani, pasta, noodles and nuts. Works in English (Tamil available too).
 
 *Made with love for my wife, for every step of her effort.*
 
 ## Features (phase 1)
 - Daily goal worked out from body details (Mifflin–St Jeor), with protein, carb and fat goals
-- Food diary with breakfast, lunch, dinner, snacks, exercise and water
+- "Today's Plate": one calorie bar coloured by meal (Morning, Afternoon, Night, In-between), protein/carb/fat balance and a kind daily tip
+- 7-day strip, "Same as yesterday" to copy a meal, movement and water
+- Reminders: meal times with an in-app nudge, plus daily alerts via Google or Apple Calendar
+- Food names shown in Tamil when the app language is Tamil
 - About 230 hand-checked foods with home portions (1 idli, 1 cup sambar, 10 almonds), plus 1,014 recipes from the Indian Nutrient Databank
 - Barcode scanning for packaged foods (Open Food Facts)
 - Quick add, your own foods and recipes, one-tap recent foods

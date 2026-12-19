@@ -54,7 +54,7 @@ export default function Onboarding({ ctx }: { ctx: Ctx }) {
       <div className="dots">{[0, 1, 2, 3].map((i) => <span key={i} className={i <= step ? 'on' : ''} />)}</div>
       {step === 0 && (
         <section>
-          <h2>{ta ? 'வணக்கம்! 🌿' : 'Vanakkam! 🌿'}</h2>
+          <h2>{ta ? 'வணக்கம்! 🌿' : 'Welcome! 🌿'}</h2>
           <p className="muted">{ta ? 'உங்களுக்கான இலக்கை அமைப்போம்.' : "Let's set a goal that fits you."}</p>
           <label>{t('Your name')}<input value={f.display_name} onChange={(e) => set('display_name', e.target.value)} /></label>
           <div className="seg">

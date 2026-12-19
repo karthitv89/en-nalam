@@ -35,7 +35,7 @@ export default function Auth() {
     <div className="auth">
       <div className="auth-hero">
         <div className="kolam" aria-hidden />
-        <h1 className="logo-big">நலம்</h1>
+        <h1 className="logo-big">{lang === 'ta' ? 'நலம்' : 'Nalam'}</h1>
         <p className="tag">{lang === 'ta' ? 'உங்கள் உணவு, உங்கள் நலம்' : 'Eat what you love. Know what you eat.'}</p>
       </div>
       <form className="card auth-card" onSubmit={submit}>

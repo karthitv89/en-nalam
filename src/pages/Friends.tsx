@@ -11,7 +11,7 @@ export default function Friends({ ctx }: { ctx: Ctx }) {
     : ['Invite friends, family or a school group with one link', 'Weekly challenges: steps, water, exercise minutes', 'Group leaderboards and cheer-on badges', 'Share only what you choose – your food diary stays private']
   return (
     <div className="page">
-      <header className="top slim"><h2>{t('Friends')}</h2></header>
+      <header className="top slim"><h2>{t('Circle')}</h2></header>
       <section className="card soon-card">
         <div className="soon-icon"><Icon name="people" size={36} /></div>
         <h3>{t('Coming soon')}</h3>
