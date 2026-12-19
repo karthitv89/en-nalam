@@ -44,6 +44,13 @@ const SYN: Record<string, string> = {
   kuzhambu: 'curry', saadham: 'rice', sadam: 'rice', satham: 'rice', parota: 'parotta', porotta: 'parotta',
   noodle: 'noodles', spaghetti: 'pasta', macaroni: 'pasta', badam: 'almonds', kaju: 'cashews', mundhiri: 'cashews',
   kadalai: 'peanuts', groundnut: 'peanuts', curd: 'curd', yogurt: 'curd', thayir: 'curd', paal: 'milk',
+  murungai: 'drumstick', murungakkai: 'drumstick', vazhaipoo: 'banana flower', valaipoo: 'banana flower', vazhaithandu: 'banana stem',
+  vazhakkai: 'raw banana', vendakkai: 'ladies finger', bhindi: 'ladies finger', okra: 'ladies finger', kathirikai: 'brinjal', eggplant: 'brinjal',
+  pudalangai: 'snake gourd', pagarkai: 'bitter gourd', karela: 'bitter gourd', peerkangai: 'ridge gourd', suraikai: 'bottle gourd', lauki: 'bottle gourd',
+  poosanikai: 'pumpkin', kovakkai: 'ivy gourd', chowchow: 'chow chow', avarakkai: 'avarakkai', keerai: 'leaves', palak: 'spinach',
+  vellarikai: 'cucumber', mullangi: 'radish', urulai: 'potato', aloo: 'potato', senai: 'yam', maravalli: 'tapioca', kappa: 'tapioca',
+  nellikai: 'amla', naval: 'jamun', sathukudi: 'sweet lime', mosambi: 'sweet lime', seetha: 'custard apple', sitaphal: 'custard apple',
+  koyya: 'guava', maambazham: 'mango', mambazham: 'mango', pappali: 'papaya', elaneer: 'tender coconut', thengai: 'coconut', chikoo: 'sapota', anjeer: 'fig',
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim()

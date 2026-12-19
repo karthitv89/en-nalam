@@ -10,7 +10,7 @@ A calorie and fitness tracker made for Indian home food, from idli and sambar to
 - 7-day strip, "Same as yesterday" to copy a meal, movement and water
 - Reminders: meal times with an in-app nudge, plus daily alerts via Google or Apple Calendar
 - Food names shown in Tamil when the app language is Tamil
-- About 230 hand-checked foods with home portions (1 idli, 1 cup sambar, 10 almonds), plus 1,014 recipes from the Indian Nutrient Databank
+- About 270 hand-checked foods (including 40+ fruits and 60+ vegetables) with home portions (1 idli, 1 cup sambar, 10 almonds), plus 1,014 recipes from the Indian Nutrient Databank
 - Barcode scanning for packaged foods (Open Food Facts)
 - Quick add, your own foods and recipes, one-tap recent foods
 - Weight tracking and 7/30-day calorie charts, plus a logging streak
