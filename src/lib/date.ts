@@ -14,3 +14,10 @@ export const pretty = (s: string, lang: string) => {
   if (s === addDays(t, -1)) return lang === 'ta' ? 'நேற்று' : 'Yesterday'
   return new Date(s + 'T12:00:00').toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
 }
+// Monday-start week containing date s
+export const weekStart = (s: string) => {
+  const d = new Date(s + 'T12:00:00')
+  const back = (d.getDay() + 6) % 7
+  return addDays(s, -back)
+}
+export const daysBetween = (a: string, b: string) => Math.round((new Date(b + 'T12:00:00').getTime() - new Date(a + 'T12:00:00').getTime()) / 86400000)

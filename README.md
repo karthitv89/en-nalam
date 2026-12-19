@@ -18,8 +18,7 @@ A calorie and fitness tracker made for Indian home food, from idli and sambar to
 
 - Photo calories: snap the plate and Google Gemini names each dish with a portion and calorie estimate. You can adjust it or swap in the Nalam list value. Capped at 25 photos per person per day.
 
-## Coming next
-- Friends and groups: invite links, challenges, leaderboards
+- Circle: groups with WhatsApp invite links, a weekly board (movement, steps, water, days logged, on-plan days), group challenges with progress bars, and cheers. Food items are never shared, and each person chooses whether "on plan" days are visible.
 
 ## Setting up photo calories
 1. Create a free API key at Google AI Studio (aistudio.google.com → Get API key).

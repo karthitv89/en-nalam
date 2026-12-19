@@ -15,6 +15,7 @@ export type Profile = {
   water_goal: number
   lang: 'en' | 'ta'
   onboarded: boolean
+  share_level: 'activity' | 'plan'
 }
 
 export const ACTIVITY: Record<string, number> = {

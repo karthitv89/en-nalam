@@ -11,6 +11,11 @@ import AddFood from './pages/AddFood'
 import Progress from './pages/Progress'
 import Friends from './pages/Friends'
 import Me from './pages/Me'
+import Group from './pages/Group'
+import Join from './pages/Join'
+import { captureInvite, pendingInvite } from './lib/circle'
+
+captureInvite()
 import { Icon } from './components/Icon'
 
 export type Ctx = { profile: Profile; reload: () => Promise<void>; session: Session }
@@ -18,12 +23,12 @@ export type Ctx = { profile: Profile; reload: () => Promise<void>; session: Sess
 function Nav() {
   const t = useT()
   const items: [string, string, string][] = [
-    ['/', 'leaf', 'Today'], ['/progress', 'chart', 'Journey'], ['/friends', 'people', 'Circle'], ['/me', 'heart', 'Me'],
+    ['/', 'leaf', 'Today'], ['/progress', 'chart', 'Journey'], ['/circle', 'people', 'Circle'], ['/me', 'heart', 'Me'],
   ]
   return (
     <nav className="tabbar">
       {items.map(([to, ic, label]) => (
-        <NavLink key={to} to={to} end className={({ isActive }) => 'tab' + (isActive ? ' on' : '')}>
+        <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => 'tab' + (isActive ? ' on' : '')}>
           <Icon name={ic} />
           <span>{t(label)}</span>
         </NavLink>
@@ -90,9 +95,11 @@ export default function App() {
             <Route path="/" element={<Diary ctx={ctx} />} />
             <Route path="/add/:date/:meal" element={<AddFood ctx={ctx} />} />
             <Route path="/progress" element={<Progress ctx={ctx} />} />
-            <Route path="/friends" element={<Friends ctx={ctx} />} />
+            <Route path="/circle" element={<Friends ctx={ctx} />} />
+            <Route path="/circle/:id" element={<Group ctx={ctx} />} />
+            <Route path="/join/:code" element={<Join />} />
             <Route path="/me" element={<Me ctx={ctx} />} />
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<Navigate to={pendingInvite() ? '/join/' + pendingInvite() : '/'} />} />
           </Routes>
         </div>
         <Nav />

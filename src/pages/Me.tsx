@@ -29,6 +29,10 @@ export default function Me({ ctx }: { ctx: Ctx }) {
     await supabase.from('nalam_profiles').update({ lang: l }).eq('id', p.id)
     await ctx.reload()
   }
+  async function setShare(v: 'activity' | 'plan') {
+    await supabase.from('nalam_profiles').update({ share_level: v }).eq('id', p.id)
+    await ctx.reload()
+  }
   async function redo() {
     await supabase.from('nalam_profiles').update({ onboarded: false }).eq('id', p.id)
     await ctx.reload()
@@ -55,6 +59,17 @@ export default function Me({ ctx }: { ctx: Ctx }) {
       </section>
 
       <Reminders />
+
+      <section className="card">
+        <h3>{lang === 'ta' ? 'வட்டத்தில் பகிர்வு' : 'Sharing with your circles'}</h3>
+        <p className="muted small">{lang === 'ta' ? 'நீங்கள் சாப்பிட்ட உணவுகள் ஒருபோதும் பகிரப்படாது.' : 'The foods you eat are never shared.'}</p>
+        <div className="choices">
+          <button className={'choice' + (p.share_level !== 'plan' ? ' on' : '')} onClick={() => setShare('activity')}>
+            {lang === 'ta' ? 'நகர்வு, அடிகள், தண்ணீர், பதிவு நாட்கள் மட்டும்' : 'Activity only – movement, steps, water, days logged'}</button>
+          <button className={'choice' + (p.share_level === 'plan' ? ' on' : '')} onClick={() => setShare('plan')}>
+            {lang === 'ta' ? 'மேலும் "திட்டப்படி" நாட்களின் எண்ணிக்கை (கலோரிகள் இல்லை)' : 'Also how many days I stayed on plan (no calorie numbers)'}</button>
+        </div>
+      </section>
 
       <section className="card">
         <h3>{t('Language')}</h3>
